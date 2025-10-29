@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="score.css">
+</head>
+<body>
+    <div class="main">
+        <div class="heading">
+            <h1>Score Board</h1>
+        </div>
+        <form id="data">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required>
+
+            <label for="score">Score</label>
+            <input type="number" id="score" required>
+
+            <button type="submit" >Add</button>
+
+
+        </form>
+        <div id="scoreboard">
+             <table id="scores">
+                <thead>
+                    <tr>
+                    <th>Rank</th>
+                    <th>Name</th>
+                    <th>Score</th>
+                    <th>Remove</th>
+                    </tr>
+                </thead>
+                
+            <tbody id="scoreadd"></tbody>
+                
+            </table>
+        </div>
+                     <button id="clearAll">Clear</button>
+
+    </div>
+
+    <script>
+
+         const form= document.getElementById("data");
+         const tableBody = document.getElementById("scoreadd");
+         const clearAll = document.getElementById("clearAll");
+         const scoreboard = document.getElementById("scoreboard");
+        let scores = JSON.parse(localStorage.getItem("SCORES")) || [];
+
+       function bubbleSort(arr) {
+      let len = arr.length;
+      for (let i = 0; i < len; i++) {
+        for (let j = 0; j < len - 1 - i; j++) {
+          if (parseInt(arr[j].score) < parseInt(arr[j + 1].score)) {
+            [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+          }
+        }
+      }
+    }
+
+
+
+    function addScores() {
+       bubbleSort(scores);
+      tableBody.innerHTML = "";
+      scores.forEach((sc,index) => {
+         let medal = "";
+        if (index === 0) medal = "🥇1st";
+        else if (index === 1) medal = "🥈2nd";
+        else if (index === 2) medal = "🥉3rd";
+
+         const row = document.createElement("tr");
+        //  scores.forEach((sc, index) => {
+       
+        row.innerHTML = `
+          <td>${medal}</td>
+          <td>${sc.name}</td>
+          <td>${sc.score}</td>
+          <td><button onclick="deleteScore(${index})" style="background-color:red;width:50%">Delete</button></td>
+        `;
+
+        tableBody.appendChild(row);
+      });
+    }
+  
+
+
+
+
+
+    
+    form.addEventListener("submit", function(event) {
+    event.preventDefault();
+     const name = document.getElementById("name").value.trim();
+    const score = document.getElementById("score").value.trim();
+
+    // scoreboard.innerHTML = `
+    //   <h3>conf!</h3>
+    //   <p><strong>Name:</strong> ${name}</p>
+    //   <p><strong>score:</strong> ${score}</p>
+    // `
+    //         scoreboard.style.display = "block";
+        if(name=="" || score==""){
+            return
+        }
+const enter = { name, score };
+scores.push(enter);
+localStorage.setItem("SCORES", JSON.stringify(scores));  
+        addScores();
+        form.reset()
+  });
+
+  clearAll.onclick = () => {
+      if (confirm("Clear all scores?")) {
+        scores = [];
+        localStorage.removeItem("SCORES");
+        addScores();
+      }
+    };
+
+    function deleteScore(index) {
+      scores.splice(index, 1);
+      localStorage.setItem("SCORES", JSON.stringify(scores));
+      addScores();
+    }
+
+    window.deleteScore = deleteScore;
+ 
+  addScores();
+</script>
+</body>
+</html>

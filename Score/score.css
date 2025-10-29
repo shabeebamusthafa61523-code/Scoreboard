@@ -1,0 +1,78 @@
+body {
+    font-family: 'Times New Roman', Times, serif;
+    padding: 20px;
+    background: #b5b1f1;
+    color: #36a144;
+  }
+
+.main {
+    max-width: 600px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow:8px;
+}
+h1 {
+    text-align: center;
+  }
+  label{
+    padding: 4px;
+    font-size: 20px;
+    font-weight: bold;
+      color: #060a07;
+      font-family: 'Times New Roman'
+  }
+  input{
+    font-size: 12px;
+    font-weight: 20px;
+  }
+#scoreboard{
+    /* display: none; */
+}
+  form {
+    /* display: flex; */
+    /* flex-direction: column; */
+    gap: 10px;
+  }
+
+   button {
+    padding: 10px;
+    background: #204d7e;
+    color: white;
+    width: 15%;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+   button:hover {
+    background: #36a144;
+  }
+  
+
+  table {
+    width: 100%;
+    margin-top: 20px;
+    background-color: rgb(234, 241, 191);
+  }
+  th{
+    font-size: 25px;
+    color: rgb(70, 94, 22);
+  }
+  td{
+    padding-left: 50px;
+  }
+
+   #clearAll {
+    margin-top: 10px;
+    background: #85131e;
+    width:20%;
+    margin-left: 230px;
+    /* display: none; */
+    /* text-align: center; */
+  }
+
+  #clearAll:hover {
+    background: #f10621;
+  }
